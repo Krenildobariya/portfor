@@ -1,0 +1,380 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: black;
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 50px;
+  margin-top: -90px;
+  background: black;
+  width: 100%;
+  z-index: 100;
+  position: fixed;
+  box-shadow: 0 0 10px 2px rgba(255 , 255, 255, 0.6);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 16px;
+}
+
+.contact-btn {
+  background: #fff;
+  color: black;
+  text-align: center;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: 0.5s all ease;
+}
+
+.contact-btn:hover {
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+  background-color: black;
+  color: white;
+}
+
+nav a {
+  position: relative;
+  font-size: 1.1em;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 40px;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  border-radius: 5px;
+  transform: scaleX(0);
+  transition: transform 0.5s;
+}
+nav a:hover:after {
+  transform-origin: left;
+  transform: scaleX(1);
+}
+
+.privacy {
+  /* border: 2px solid white; */
+  height: 100%;
+  margin-top: 90px;
+  padding: 50px;
+  padding-right: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.privacy_p1 {
+  text-align: center;
+  font-size: 3rem;
+  opacity: 0.8;
+  font-weight: 100;
+  margin-bottom: 50px;
+}
+
+.privacy_p2 {
+  /* border: 2px solid wheat; */
+  max-width: 1200px;
+  font-weight: 100;
+  opacity: 0.6;
+}
+
+/* Main Footer CSS */
+.main-footer {
+  background-color: black; /* Dark background for the footer */
+  color: #fff;
+  height: 100%;
+  /* border: 2px solid white; */
+  margin-bottom: -60px;
+  padding: 60px 40px 20px;
+  margin-top: 80px; /* Space above the footer */
+  /* border-top: 1px solid rgba(255, 255, 255, 0.1); */
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.footer-logo img {
+  width: 150px; /* Adjust logo size */
+  height: auto;
+}
+
+.footer-links-group {
+  display: flex;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  text-align: left;
+}
+
+.footer-links h4 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: #fff;
+}
+
+.footer-social {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px; /* Adjust for alignment on smaller screens */
+}
+
+.footer-social .social-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.footer-social .social-icon:hover {
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer-bottom p {
+  font-size: 14px;
+  color: #ccc;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-legal {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-legal a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.footer-legal a:hover {
+  color: #fff;
+}
+
+/* Responsive adjustments for new sections */
+@media screen and (max-width: 1024px) {
+  .faq-section {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 60px;
+  }
+
+  .faq-left,
+  .faq-right {
+    padding-right: 0;
+    width: 100%;
+    max-width: 600px; /* Limit width for better readability */
+  }
+
+  .faq-left h2,
+  .cta-section h2 {
+    font-size: 38px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-links-group {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .footer-links {
+    text-align: center;
+  }
+
+  .footer-social {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-legal {
+    margin-top: 10px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .faq-section,
+  .cta-section,
+  .main-footer {
+    padding: 60px 15px;
+  }
+
+  .faq-left h2,
+  .cta-section h2 {
+    font-size: 32px;
+  }
+
+  .faq-left p,
+  .cta-section p {
+    font-size: 16px;
+  }
+
+  .faq-item {
+    padding: 15px 20px;
+  }
+
+  .faq-question .arrow {
+    font-size: 24px;
+  }
+
+  .cta-btn {
+    padding: 15px 30px;
+    font-size: 16px;
+  }
+
+  .main-footer {
+    padding: 40px 15px 15px;
+  }
+
+  .footer-links-group {
+    gap: 30px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .faq-section,
+  .cta-section,
+  .main-footer {
+    padding: 40px 10px;
+  }
+
+  .faq-left h2,
+  .cta-section h2 {
+    font-size: 28px;
+  }
+
+  .faq-left p,
+  .cta-section p {
+    font-size: 14px;
+  }
+
+  .faq-item {
+    padding: 10px 15px;
+  }
+
+  .faq-question h3 {
+    font-size: 16px;
+  }
+
+  .faq-question .arrow {
+    font-size: 20px;
+  }
+
+  .cta-btn {
+    padding: 12px 25px;
+    font-size: 14px;
+  }
+
+  .footer-links h4 {
+    font-size: 16px;
+  }
+
+  .footer-links ul li a,
+  .footer-bottom p,
+  .footer-legal a {
+    font-size: 12px;
+  }
+
+  .footer-social .social-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+
+/* ---------------------------------------------------------------------------------------------- */
+
+
+
+@keyframes appear{
+  from{
+    opacity: 0;
+    transform: translateY(200px);
+  }
+  to{
+    opacity: 1;
+    /* transform: translateY(-80px); */
+  }
+}
+
+.privacy{
+  animation: appear 1s linear;
+  /* animation-timeline: view(); */
+  /* animation-range: entry 0 cover 30%; */
+}
