@@ -6,7 +6,7 @@
 
 body {
   font-family: Arial, sans-serif;
-  /* border: 5px solid blue;     */
+  /* border: 5px solid blue; */
   /* margin-top: -30px; */
   height: 100%;
   background-color: black;
@@ -25,10 +25,11 @@ body {
   justify-content: space-between;
   padding: 20px 50px;
   background: black;
-   width: 100%;
+  width: 100%;
   z-index: 100;
   position: fixed;
-  box-shadow: 0 0 10px 2px rgba(255 , 255, 255, 0.6);
+  /* border: 2px solid red; */
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.6);
 }
 
 .logo {
@@ -55,31 +56,30 @@ nav a {
 }
 
 nav a {
-    position: relative;
-    font-size: 1.1em;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 500;
-    margin-left: 40px;
+  position: relative;
+  font-size: 1.1em;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 40px;
 }
 
-nav a::after{
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 100%;
-    height: 3px;
-    background: #fff;
-    border-radius: 5px;
-    transform: scaleX(0);
-    transition: transform .5s;
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  border-radius: 5px;
+  transform: scaleX(0);
+  transition: transform 0.5s;
 }
-nav a:hover:after{
-    transform-origin: left;
-    transform: scaleX(1);
+nav a:hover:after {
+  transform-origin: left;
+  transform: scaleX(1);
 }
-
 
 .contact-btn:hover {
   box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
@@ -87,8 +87,107 @@ nav a:hover:after{
   color: white;
 }
 
+/* Hamburger Menu Button */
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  width: 30px;
+  height: 21px;
+  justify-content: space-between;
+}
+
+.mobile-menu-btn span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: white;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.95);
+  flex-direction: column;
+  padding: 20px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  z-index: 99;
+}
+
+.mobile-menu.active {
+  display: flex;
+}
+
+.mobile-menu a {
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu a:last-child {
+  border-bottom: none;
+}
+
+.mobile-menu a:hover {
+  color: #ccc;
+}
+
+.mobile-menu .contact-btn {
+  margin-top: 10px;
+  background: #fff;
+  color: black;
+  border-radius: 20px;
+  padding: 12px;
+}
+
+.mobile-menu .contact-btn:hover {
+  background-color: #333;
+  color: white;
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 767px) {
+  header {
+    padding: 15px 20px;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .contact-btn {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .mobile-menu-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+
+  .mobile-menu-btn.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+}
+
 .container {
-  max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -102,16 +201,17 @@ nav a:hover:after{
   align-items: center;
   justify-content: center;
   /* border: 5px solid white; */
+  position: relative;
   /* max-width: 1200px; */
   /* background: radial-gradient(circle at top right, rgba(255, 87, 34, 0.2) 0%, transparent 50%), var(--dark-bg); */
 }
 
-.main-background{
+.main-background {
   position: absolute;
-  width: 1265px;
+  width: 100%;
+  height: 100%;
   z-index: -1;
-  margin-top: -130px;
-  background-position: 0 -100px; /* Move the background up by 50px; adjust as needed */
+  bottom: 0%;
 }
 
 .hero-section .container {
@@ -145,7 +245,7 @@ nav a:hover:after{
 
 .btn-book-call {
   display: inline-block;
-  background-color: white;  
+  background-color: white;
   color: black;
   padding: 12px 25px;
   border-radius: 10px;
@@ -180,18 +280,25 @@ nav a:hover:after{
   transition: 0.5s all ease;
 }
 
-@property --angle{
+@property --angle {
   syntax: "<angle>";
   initial-value: 0deg;
   inherits: false;
 }
 
-.hero-images::after, .hero-images::before{
-  content: '';
+.hero-images::after,
+.hero-images::before {
+  content: "";
   position: absolute;
   width: 100%;
   height: 100%;
-  background-image: conic-gradient(from var(--angle), transparent 5% , pink ,Transparent 60%, pink);
+  background-image: conic-gradient(
+    from var(--angle),
+    transparent 5%,
+    pink,
+    Transparent 60%,
+    pink
+  );
   animation: 3s spin linear infinite;
   top: 50%;
   left: 50%;
@@ -201,22 +308,21 @@ nav a:hover:after{
   border-radius: 30px;
 }
 
-.hero-images::before{
+.hero-images::before {
   filter: blur(1.5rem);
   opacity: 0.5;
 }
 
-@keyframes spin{
-  from{
+@keyframes spin {
+  from {
     --angle: 0deg;
   }
-  to{
+  to {
     --angle: 360deg;
   }
 }
 
-
-.hero-images:hover{
+.hero-images:hover {
   box-shadow: 0 0 10px 3px rgba(255, 128, 25, 0.9);
 }
 
@@ -238,14 +344,14 @@ nav a:hover:after{
 
 .image-item img {
   width: 100%;
-  height: 170px; /* Fixed height for consistent look */
+  /* height: 170px; Fixed height for consistent look */
   object-fit: fill;
   display: block;
   border-radius: 8px;
   transition: 0.5s all ease;
 }
 
-.image-item img:hover{
+.image-item img:hover {
   transform: scale(1.1);
 }
 
@@ -289,7 +395,7 @@ nav a:hover:after{
   transition: 0.5s all ease;
 }
 
-.buttons:hover{
+.buttons:hover {
   transform: scale(1.05);
 }
 
@@ -349,8 +455,6 @@ nav a:hover:after{
   box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
 }
 
-
-
 /* Booking Section */
 .booking-section {
   background-color: var(--darker-bg);
@@ -385,7 +489,6 @@ nav a:hover:after{
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
   border: 1px solid var(--gray-border);
 }
-
 
 .meeting-details {
   flex: 1;
@@ -477,7 +580,7 @@ nav a:hover:after{
   background-color: var(--darker-bg);
   padding: 10px;
   border-radius: 5px;
-  background: rgba(255 , 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.2);
   text-align: center;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -502,7 +605,7 @@ nav a:hover:after{
 }
 
 .day.available {
-  background: rgba(255 , 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.2);
   color: white;
   /* font-weight: 600; */
 }
@@ -526,13 +629,13 @@ nav a:hover:after{
   color: var(--text-color);
 }
 
-.time-toggle{
+.time-toggle {
   /* border: 2px solid white; */
   height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255 , 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 15px;
   gap: 5px;
   padding: 6px;
@@ -598,7 +701,11 @@ nav a:hover:after{
 /* Responsive adjustments */
 @media (max-width: 992px) {
   .hero-section .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-direction: column;
+    /* border: 2px solid white; */
     text-align: center;
   }
 
@@ -671,7 +778,7 @@ nav a:hover:after{
   }
 
   .image-item img {
-    height: 120px;
+    /* height: 120px; */
   }
 
   .call-info {
@@ -695,10 +802,7 @@ nav a:hover:after{
   }
 }
 
-
 /* ------------------------------------------------------------------------------------------------- */
-
-
 
 footer {
   height: 150px;
@@ -710,8 +814,8 @@ footer {
 }
 
 .trus {
-    margin-top: -20px;
-    margin-bottom: 50px;
+  margin-top: -20px;
+  margin-bottom: 50px;
 }
 
 .logos {
@@ -744,9 +848,7 @@ footer {
   animation-play-state: running;
 }
 
-
 /* --------------------------------------------------------------------------------------------------------------- */
-
 
 /* New CSS for Testimonials Section */
 .testimonials-section {
@@ -797,7 +899,7 @@ footer {
 
 .testimonial-card-new:hover {
   transform: scale(1.06);
-   box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
   background-color: black;
   color: white;
 }
@@ -879,7 +981,7 @@ footer {
 
   .testimonial-card-new .quote {
     font-size: 16px;
-    border: 2px solid white;
+    /* border: 2px solid white; */
   }
 }
 
@@ -1313,24 +1415,687 @@ footer {
   }
 }
 
-
 /* ---------------------------------------------------------------------------------------------- */
 
-
-
-@keyframes appear{
-  from{
+@keyframes appear {
+  from {
     opacity: 0;
     transform: translateY(200px);
   }
-  to{
+  to {
     opacity: 1;
     /* transform: translateY(-80px); */
   }
 }
 
-.hero-content{
+.hero-content {
   animation: appear 1s linear;
   /* animation-timeline: view(); */
   /* animation-range: entry 0 cover 30%; */
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+
+/* Large Desktop (1440px and above) */
+@media screen and (min-width: 1440px) {
+  .hero-section .container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .booking-section .container {
+    max-width: 1400px;
+  }
+
+  .testimonials-section,
+  .faq-section,
+  .cta-section,
+  .main-footer {
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Tablet Styles (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+  .hero-section {
+    padding: 60px 0;
+    margin-top: 80px;
+  }
+
+  .hero-section .container {
+    flex-direction: column;
+    text-align: center;
+    gap: 50px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    margin-top: 0;
+  }
+
+  .hero-content h1 {
+    font-size: 2.8em;
+  }
+
+  .hero-images {
+    width: 100%;
+    /* margin: 0 auto; */
+  }
+
+  .image-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .call-info {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 0;
+  }
+
+  .booking-section {
+    padding: 60px 0;
+    margin-top: 80px;
+  }
+
+  .booking-card {
+    flex-direction: column;
+    gap: 30px;
+    padding: 25px;
+  }
+
+  .meeting-details {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-right: 0;
+    padding-bottom: 20px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .time-slots {
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-left: 0;
+    padding-top: 20px;
+  }
+
+  .calendar-grid {
+    gap: 8px;
+  }
+
+  .day,
+  .day-name {
+    padding: 8px 5px;
+    font-size: 0.9em;
+  }
+
+  .testimonials-section {
+    padding: 60px 20px;
+  }
+
+  .testimonials-header h2 {
+    font-size: 38px;
+  }
+
+  .testimonial-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+
+  .faq-section {
+    flex-direction: column;
+    gap: 40px;
+    padding: 60px 20px;
+  }
+
+  .faq-left {
+    text-align: center;
+    padding-right: 0;
+  }
+
+  .faq-right {
+    width: 100%;
+  }
+
+  .cta-section h2 {
+    width: 90%;
+    font-size: 36px;
+  }
+
+  .cta-section p {
+    width: 70%;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .footer-links-group {
+    justify-content: center;
+    gap: 40px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+/* Mobile Styles (576px - 767px) */
+@media screen and (max-width: 767px) {
+  .header1 {
+    padding: 15px 20px;
+  }
+
+  .hero-section {
+    padding: 40px 0;
+    margin-top: 70px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.2em;
+  }
+
+  .hero-content p {
+    font-size: 1em;
+  }
+
+  .hero-images {
+    width: 60%;
+    height: 100%;
+  }
+
+  .image-grid {
+    padding: 15px;
+  }
+
+  .image-item img {
+    /* height: 140px; */
+  }
+
+  .call-info {
+    flex-direction: column;
+    gap: 20px;
+    padding: 15px;
+  }
+
+  .buttons {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 10px;
+  }
+
+  .booking-section {
+    padding: 40px 0;
+    margin-top: 60px;
+  }
+
+  .booking-section h2 {
+    font-size: 2em;
+  }
+
+  .booking-section p {
+    font-size: 1em;
+    margin-bottom: 30px;
+  }
+
+  .booking-card {
+    padding: 20px;
+    gap: 25px;
+  }
+
+  .meeting-details {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .meeting-text h3 {
+    font-size: 1.3em;
+  }
+
+  .calendar-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+  }
+
+  .day,
+  .day-name {
+    padding: 6px 3px;
+    font-size: 0.8em;
+  }
+
+  .time-header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .time-toggle {
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  footer {
+    height: 120px;
+    padding: 15px;
+  }
+
+  .trus {
+    margin-top: -15px;
+    margin-bottom: 30px;
+  }
+
+  .trus p {
+    font-size: 14px;
+  }
+
+  .logos img {
+    width: 120px;
+    height: 35px;
+    margin-left: 20px;
+  }
+
+  .testimonials-section {
+    padding: 40px 15px;
+  }
+
+  .testimonials-header h2 {
+    font-size: 32px;
+  }
+
+  .testimonials-header p {
+    font-size: 16px;
+  }
+
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .testimonial-card-new {
+    padding: 20px;
+    min-height: auto;
+  }
+
+  .testimonial-card-new .quote {
+    font-size: 16px;
+  }
+
+  .faq-section {
+    padding: 40px 15px;
+    gap: 30px;
+  }
+
+  .faq-left h2 {
+    font-size: 32px;
+  }
+
+  .faq-left p {
+    font-size: 16px;
+  }
+
+  .contact-team-btn {
+    padding: 12px 25px;
+    font-size: 14px;
+  }
+
+  .faq-item {
+    padding: 15px 20px;
+  }
+
+  .faq-question h3 {
+    font-size: 16px;
+  }
+
+  .faq-question .arrow {
+    font-size: 20px;
+  }
+
+  .cta-section {
+    padding: 40px 20px;
+    margin-top: 60px;
+  }
+
+  .cta-section h2 {
+    width: 100%;
+    font-size: 28px;
+  }
+
+  .cta-section p {
+    width: 90%;
+    font-size: 16px;
+  }
+
+  .cta-btn {
+    padding: 15px 30px;
+    font-size: 16px;
+  }
+
+  .main-footer {
+    padding: 40px 20px 20px;
+    margin-top: 60px;
+  }
+
+  .footer-links-group {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .footer-links {
+    text-align: center;
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+}
+
+/* Small Mobile Styles (up to 575px) */
+@media screen and (max-width: 575px) {
+  .hero-section {
+    padding: 30px 0;
+    margin-top: 60px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.8em;
+  }
+
+  .hero-content p {
+    font-size: 0.9em;
+  }
+
+  .btn-book-call {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .hero-images {
+    /* min-height: 350px; */
+  }
+
+  .image-grid {
+    padding: 10px;
+    gap: 3px;
+  }
+
+  .image-item img {
+    /* height: 120px; */
+  }
+
+  .call-info {
+    padding: 10px;
+  }
+
+  .buttons {
+    padding: 0 5px;
+  }
+
+  .buttons button {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .booking-section {
+    padding: 30px 0;
+    margin-top: 50px;
+  }
+
+  .booking-section h2 {
+    font-size: 1.7em;
+  }
+
+  .booking-section p {
+    font-size: 0.9em;
+    margin-bottom: 25px;
+  }
+
+  .booking-card {
+    padding: 15px;
+    gap: 20px;
+  }
+
+  .meeting-text h3 {
+    font-size: 1.2em;
+  }
+
+  .calendar-grid {
+    gap: 3px;
+  }
+
+  .day,
+  .day-name {
+    padding: 4px 2px;
+    font-size: 0.7em;
+  }
+
+  .time-slot {
+    padding: 10px;
+    font-size: 0.9em;
+  }
+
+  footer {
+    height: 100px;
+    padding: 10px;
+  }
+
+  .trus p {
+    font-size: 12px;
+  }
+
+  .logos img {
+    width: 100px;
+    height: 30px;
+    margin-left: 15px;
+  }
+
+  .testimonials-section {
+    padding: 30px 10px;
+  }
+
+  .testimonials-header h2 {
+    font-size: 26px;
+  }
+
+  .testimonials-header p {
+    font-size: 14px;
+  }
+
+  .testimonial-card-new {
+    padding: 15px;
+  }
+
+  .testimonial-card-new .author-info h3 {
+    font-size: 18px;
+  }
+
+  .testimonial-card-new .quote {
+    font-size: 14px;
+  }
+
+  .testimonial-card-new .logo-footer img {
+    width: 120px;
+    height: 25px;
+  }
+
+  .faq-section {
+    padding: 30px 10px;
+    gap: 25px;
+  }
+
+  .faq-left h2 {
+    font-size: 26px;
+  }
+
+  .faq-left p {
+    font-size: 14px;
+  }
+
+  .contact-team-btn {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+
+  .faq-item {
+    padding: 12px 15px;
+  }
+
+  .faq-question h3 {
+    font-size: 14px;
+  }
+
+  .faq-question .arrow {
+    font-size: 18px;
+  }
+
+  .faq-answer p {
+    font-size: 13px;
+    padding: 10px 0 0;
+  }
+
+  .cta-section {
+    padding: 30px 15px;
+    margin-top: 40px;
+  }
+
+  .cta-section h2 {
+    font-size: 24px;
+  }
+
+  .cta-section p {
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+
+  .cta-btn {
+    padding: 12px 25px;
+    font-size: 14px;
+  }
+
+  .main-footer {
+    padding: 30px 15px 15px;
+    margin-top: 40px;
+  }
+
+  .footer-logo img {
+    width: 120px;
+  }
+
+  .footer-links h4 {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+
+  .footer-links ul li a {
+    font-size: 14px;
+  }
+
+  .footer-social .social-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .footer-bottom p {
+    font-size: 12px;
+  }
+
+  .footer-legal a {
+    font-size: 12px;
+  }
+}
+
+/* Fix for header mobile menu */
+@media screen and (max-width: 767px) {
+  nav {
+    display: none;
+  }
+
+  .contact-btn {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+}
+
+/* Landscape orientation for mobile */
+@media screen and (max-width: 767px) and (orientation: landscape) {
+  .hero-section {
+    margin-top: 60px;
+    padding: 20px 0;
+  }
+
+  .hero-images {
+    /* min-height: 300px; */
+  }
+
+  .image-item img {
+    /* height: 100px; */
+  }
+
+  .booking-section {
+    padding: 20px 0;
+  }
+}
+
+/* High-resolution displays */
+@media screen and (min-resolution: 192dpi) {
+  .logo img,
+  .image-item img,
+  .footer-logo img,
+  .social-icon,
+  .logos img,
+  .testimonial-card-new .logo-footer img {
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
+/* Animation adjustments for mobile */
+@media screen and (max-width: 767px) {
+  .hero-content {
+    animation: appear 0.8s linear;
+  }
+
+  .logos {
+    animation: scroll 15s linear infinite;
+  }
+}
+
+/* Print styles */
+@media print {
+  .header1,
+  .hero-images,
+  .booking-card,
+  footer,
+  .testimonials-section,
+  .faq-section,
+  .cta-section,
+  .main-footer {
+    display: none;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .hero-content {
+    color: black;
+  }
 }

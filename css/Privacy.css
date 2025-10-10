@@ -17,7 +17,7 @@ header {
   width: 100%;
   z-index: 100;
   position: fixed;
-  box-shadow: 0 0 10px 2px rgba(255 , 255, 255, 0.6);
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.6);
 }
 
 .logo {
@@ -73,6 +73,105 @@ nav a::after {
 nav a:hover:after {
   transform-origin: left;
   transform: scaleX(1);
+}
+
+/* Hamburger Menu Button */
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  width: 30px;
+  height: 21px;
+  justify-content: space-between;
+}
+
+.mobile-menu-btn span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: white;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.95);
+  flex-direction: column;
+  padding: 20px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  z-index: 99;
+}
+
+.mobile-menu.active {
+  display: flex;
+}
+
+.mobile-menu a {
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu a:last-child {
+  border-bottom: none;
+}
+
+.mobile-menu a:hover {
+  color: #ccc;
+}
+
+.mobile-menu .contact-btn {
+  margin-top: 10px;
+  background: #fff;
+  color: black;
+  border-radius: 20px;
+  padding: 12px;
+}
+
+.mobile-menu .contact-btn:hover {
+  background-color: #333;
+  color: white;
+}
+
+/* Responsive Styles */
+@media screen and (max-width: 767px) {
+  header {
+    padding: 15px 20px;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .contact-btn {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .mobile-menu-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+
+  .mobile-menu-btn.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
 }
 
 .privacy {
@@ -357,23 +456,20 @@ nav a:hover:after {
   }
 }
 
-
 /* ---------------------------------------------------------------------------------------------- */
 
-
-
-@keyframes appear{
-  from{
+@keyframes appear {
+  from {
     opacity: 0;
     transform: translateY(200px);
   }
-  to{
+  to {
     opacity: 1;
     /* transform: translateY(-80px); */
   }
 }
 
-.privacy{
+.privacy {
   animation: appear 1s linear;
   /* animation-timeline: view(); */
   /* animation-range: entry 0 cover 30%; */
