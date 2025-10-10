@@ -264,6 +264,8 @@ nav a:hover:after {
 
 footer {
   height: 150px;
+  /* border: 2px solid red; */
+  width: 100%;
   background: #000;
   padding: 20px;
   text-align: center;
@@ -274,7 +276,8 @@ footer {
 .trus {
   /* text-align: center; */
   /* border: 2px solid white; */
-  padding-left: 250px;
+  /* border: 2px solid red; */
+  width: 90%;
 }
 
 .logos {
@@ -283,6 +286,8 @@ footer {
   animation: scroll 20s linear infinite;
   white-space: nowrap;
   gap: 30px;
+  /* border: 2px solid red; */
+  overflow: hidden;
 }
 
 .logos img {

@@ -717,10 +717,6 @@ nav a:hover:after {
     align-items: center;
   }
 
-  .image-grid {
-    max-width: 400px; /* Adjust as needed */
-  }
-
   .call-info {
     flex-direction: column;
     width: auto;
@@ -772,13 +768,11 @@ nav a:hover:after {
     padding: 10px 20px;
   }
 
-  .image-grid {
-    grid-template-columns: 1fr; /* Stack images on very small screens */
-    max-width: 200px;
-  }
-
-  .image-item img {
-    /* height: 120px; */
+  .buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
   }
 
   .call-info {
@@ -1605,16 +1599,19 @@ footer {
   }
 
   .hero-images {
-    width: 60%;
+    width: 80%;
     height: 100%;
   }
 
   .image-grid {
     padding: 15px;
+    width: 100%;
+    /* border: 2px solid red; */
   }
 
   .image-item img {
-    /* height: 140px; */
+    width: 100%;
+    height: 100%;
   }
 
   .call-info {
@@ -1626,7 +1623,7 @@ footer {
   .buttons {
     width: 100%;
     justify-content: space-between;
-    padding: 0 10px;
+    padding: 10px;
   }
 
   .booking-section {
@@ -1840,10 +1837,6 @@ footer {
 
   .call-info {
     padding: 10px;
-  }
-
-  .buttons {
-    padding: 0 5px;
   }
 
   .buttons button {
