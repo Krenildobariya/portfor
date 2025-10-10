@@ -96,7 +96,6 @@ nav a:hover:after {
   cursor: pointer;
   width: 30px;
   height: 21px;
-  display: flex;
   /* border: 2px solid red; */
   justify-content: space-between;
 }
@@ -104,8 +103,8 @@ nav a:hover:after {
 .mobile-menu-btn span {
   display: block;
   height: 3px;
-  margin: 5px;
   width: 100%;
+  margin: 5px;
   background-color: white;
   border-radius: 3px;
   transition: all 0.3s ease;
